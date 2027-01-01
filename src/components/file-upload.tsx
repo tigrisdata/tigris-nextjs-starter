@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Uploader } from "@tigrisdata/react";
+import { useState } from "react";
 import "@tigrisdata/react/styles.css";
 
 interface FileUploadProps {

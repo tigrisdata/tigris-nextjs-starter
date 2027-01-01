@@ -1,6 +1,6 @@
 "use client";
 
-import { formatFileSize, formatDate } from "@/lib/format";
+import { formatDate, formatFileSize } from "@/lib/format";
 
 interface FileItem {
   id: string;
@@ -78,12 +78,14 @@ export function FileList({
 
             <div className="flex items-center space-x-2 ml-4">
               <button
+                type="button"
                 onClick={() => onDownload(file.id)}
                 className="inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
               >
                 Download
               </button>
               <button
+                type="button"
                 onClick={() => onDelete(file.id)}
                 className="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded-md text-white bg-red-600 hover:bg-red-700"
               >
@@ -97,6 +99,7 @@ export function FileList({
       {hasMore && (
         <div className="px-6 py-4 text-center border-t border-gray-200">
           <button
+            type="button"
             onClick={onLoadMore}
             className="inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
           >
