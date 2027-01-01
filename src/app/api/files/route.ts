@@ -1,5 +1,5 @@
-import { list, handleClientUpload } from "@tigrisdata/storage";
-import { NextRequest, NextResponse } from "next/server";
+import { handleClientUpload, list } from "@tigrisdata/storage";
+import { type NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;

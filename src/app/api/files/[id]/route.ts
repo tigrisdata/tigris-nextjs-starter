@@ -1,9 +1,9 @@
 import { getPresignedUrl, remove } from "@tigrisdata/storage";
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   const key = decodeURIComponent(id);
@@ -11,7 +11,7 @@ export async function GET(
   if (response.error) {
     return NextResponse.json(
       { error: response.error.message },
-      { status: 500 }
+      { status: 500 },
     );
   }
   return NextResponse.json({ url: response.data.url });
@@ -19,7 +19,7 @@ export async function GET(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   const key = decodeURIComponent(id);

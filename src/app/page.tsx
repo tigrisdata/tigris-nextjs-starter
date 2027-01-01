@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FileUpload } from "@/components/file-upload";
 import { FileList } from "@/components/file-list";
+import { FileUpload } from "@/components/file-upload";
 
 interface FileItem {
   id: string;
@@ -42,7 +42,7 @@ export default function Home() {
     setLoading(true);
     try {
       const res = await fetch(
-        `/api/files?paginationToken=${encodeURIComponent(paginationToken)}`
+        `/api/files?paginationToken=${encodeURIComponent(paginationToken)}`,
       );
       if (!res.ok) throw new Error("Failed to load more files");
       const data = await res.json();
